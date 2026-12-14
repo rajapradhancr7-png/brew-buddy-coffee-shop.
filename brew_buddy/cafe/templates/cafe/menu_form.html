@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | BrewBuddy{% endblock %}
+{% block content %}
+<section class="form-panel"><p class="eyebrow">STAFF DASHBOARD</p><h1>{{ page_title }}</h1>
+<form method="post" class="styled-form">{% csrf_token %}
+  {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+  {% if form.non_field_errors %}<p class="error">{{ form.non_field_errors }}</p>{% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">Save item</button><a class="btn btn-outline" href="{% url 'cafe:manage_menu' %}">Cancel</a></div>
+</form></section>
+{% endblock %}

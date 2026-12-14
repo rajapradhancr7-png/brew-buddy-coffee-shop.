@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Staff Login | BrewBuddy{% endblock %}
+{% block content %}
+<section class="form-panel login-panel"><p class="eyebrow">BREWBUDDY STAFF</p><h1>Welcome back</h1><p class="muted">Sign in to manage the coffee shop menu.</p>
+<form method="post" class="styled-form">{% csrf_token %}
+  {% if form.errors %}<p class="error">Username or password is incorrect. Please try again.</p>{% endif %}
+  <div class="field"><label for="id_username">Username</label><input type="text" name="username" id="id_username" required autofocus></div>
+  <div class="field"><label for="id_password">Password</label><input type="password" name="password" id="id_password" required></div>
+  <button class="btn btn-primary" type="submit">Sign in</button>
+</form></section>
+{% endblock %}

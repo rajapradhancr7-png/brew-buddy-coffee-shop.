@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Manage Menu | BrewBuddy{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <div class="section-heading"><div><p class="eyebrow">STAFF DASHBOARD</p><h1>Manage menu</h1><p class="muted">Create, update and remove products from your coffee shop menu.</p></div><a class="btn btn-primary" href="{% url 'cafe:add_menu_item' %}">＋ Add menu item</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th></tr></thead><tbody>
+  {% for item in items %}<tr><td><strong>{{ item.name }}</strong></td><td>{{ item.category }}</td><td>₹{{ item.price }}</td><td>{% if item.is_available %}<span class="status available">Available</span>{% else %}<span class="status unavailable">Unavailable</span>{% endif %}</td><td class="actions"><a href="{% url 'cafe:edit_menu_item' item.pk %}">Edit</a><a class="delete-link" href="{% url 'cafe:delete_menu_item' item.pk %}">Delete</a></td></tr>
+  {% empty %}<tr><td colspan="5">No menu items yet. Add your first item.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
